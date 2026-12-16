@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ExamNotes Admin – Dashboard</title>
+<meta name="claude:search" content="Demo admin panel for a student notes store. The owner sees sales stats, adds or edits units with prices, and checks orders and students. Sidebar layout with tables, styled like the ExamNotes storefront. Similar to a shop dashboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7fc;--ink:#14213d;--mut:#55627d;--pen:#1f3fbf;--hl:#ffe45c;--card:#fff;--bd:#c9d6ea;--ok:#177245;--warn:#a65a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1120;--ink:#e8eefc;--mut:#9aa8c7;--pen:#8fa8ff;--card:#16203a;--bd:#2a3a5e;--ok:#5fd394;--warn:#ffb454;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1120;--ink:#e8eefc;--mut:#9aa8c7;--pen:#8fa8ff;--card:#16203a;--bd:#2a3a5e;--ok:#5fd394;--warn:#ffb454;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+h1,h2,.logo{font-family:Caveat,"Segoe Print",cursive;line-height:1.1;margin:0}
+.app{display:grid;grid-template-columns:210px 1fr;min-height:100vh}
+aside{background:var(--card);border-right:1.5px solid var(--bd);padding:16px 12px}
+.logo{font-size:30px;color:var(--pen);padding:0 8px 4px}.mut{color:var(--mut);font-size:14px}
+aside button{display:block;width:100%;text-align:left;margin:4px 0;border:0;background:transparent;color:var(--ink);font:600 16px "Source Sans 3",sans-serif;padding:8px 10px;border-radius:8px;cursor:pointer}
+aside button[aria-current="true"]{background:var(--hl);color:#14213d}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+main{padding:20px;min-width:0}
+h1{font-size:44px;color:var(--pen);margin-bottom:10px}h2{font-size:30px;margin:18px 0 6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.card{background:var(--card);border:1.5px solid var(--bd);border-radius:4px 14px 4px 14px;padding:12px 16px}
+.big{font:700 38px Caveat,cursive;color:var(--pen)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;background:var(--card);border:1.5px solid var(--bd)}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--bd);white-space:nowrap}th{color:var(--mut);font-weight:600;font-size:14px}
+.tag{font-weight:600}.ok{color:var(--ok)}.warn{color:var(--warn)}
+.f{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:8px 0}
+label{display:block;font-size:14px;color:var(--mut)}
+input,select{font:inherit;padding:6px 10px;border:1.5px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink);min-width:140px}
+.b{font:600 15px "Source Sans 3",sans-serif;cursor:pointer;border-radius:8px;border:2px solid var(--pen);padding:4px 14px;background:var(--pen);color:var(--bg)}
+.b.o{background:transparent;color:var(--pen)}
+@media (max-width:700px){.app{grid-template-columns:1fr}aside{display:flex;gap:4px;overflow-x:auto;border-right:0;border-bottom:1.5px solid var(--bd);padding:8px}.logo,aside .mut{display:none}aside button{width:auto;white-space:nowrap}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo">ExamNotes</div><div class="mut" style="padding:0 10px 8px">Admin panel</div>
+    <button data-v="dash" aria-current="true">Dashboard</button>
+    <button data-v="notes">Notes aur prices</button>
+    <button data-v="orders">Orders</button>
+    <button data-v="stu">Students</button>
+  </aside>
+  <main id="m"></main>
+</div>
+<script>
+var T=localStorage.getItem("token"),$=function(i){return document.getElementById(i)};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function rs(n){return "₹"+n}
+function api(p,o){o=o||{};o.headers={"Content-Type":"application/json"};if(T)o.headers.Authorization="Bearer "+T;return fetch(p,o).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.message||"Kuch gadbad ho gayi");return d})})}
+var cur="dash",D={n:[],o:[],s:[]};
+function tb(h,rows){return '<div class="tw"><table><tr>'+h.map(function(x){return "<th>"+x+"</th>"}).join("")+"</tr>"+rows.map(function(r){return "<tr>"+r.map(function(c){return "<td>"+c+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function st(s){return '<span class="tag '+(s=="Paid"||s=="Live"?"ok":"warn")+'">'+s+"</span>"}
+function ordRows(l){return D.o.slice(0,l).map(function(o){return [o.id,esc(o.email),esc(o.items),rs(o.amount),st(o.status)]})}
+function load(){api("/api/admin/notes").then(function(n){D.n=n;return api("/api/admin/orders")}).then(function(o){D.o=o;return api("/api/admin/students")}).then(function(s){D.s=s;view()}).catch(login)}
+function login(){$("m").innerHTML='<h1>Admin login</h1><div class="card" style="max-width:360px"><div class="mut">Pehle website par ADMIN_EMAIL se sign up karo, phir yahan login karo.</div><label for="le">Email</label><input id="le" type="email"><label for="lp">Password</label><input id="lp" type="password"><p></p><button class="b" id="lgo">Login karo</button><div id="lm" class="tag warn"></div></div>'}
+function view(){var h="";
+  if(cur=="dash"){var paid=D.o.filter(function(o){return o.status=="Paid"}).reduce(function(a,o){return a+o.amount},0);
+    h='<h1>Dashboard</h1><div class="stats"><div class="card"><div class="mut">Kul kamai</div><div class="big">'+rs(paid)+'</div></div><div class="card"><div class="mut">Orders</div><div class="big">'+D.o.length+'</div></div><div class="card"><div class="mut">Students</div><div class="big">'+D.s.length+'</div></div><div class="card"><div class="mut">Live units</div><div class="big">'+D.n.filter(function(n){return n.live}).length+'</div></div></div><h2>Haal ke orders</h2>'+tb(["Order","Student","Item","Amount","Status"],ordRows(5));
+  }else if(cur=="notes"){
+    h='<h1>Notes aur prices</h1><div class="card"><div class="f"><div><label for="ns">Subject</label><input id="ns" placeholder="Engineering Mathematics"></div><div><label for="nu">Unit</label><input id="nu" placeholder="Unit 5: Series"></div><div><label for="np">Price (₹)</label><input id="np" type="number" min="1" style="min-width:90px"></div><div><label for="nf">PDF file ka naam</label><input id="nf" placeholder="maths-unit5.pdf"></div><button class="b" id="add">Unit add karo</button></div><div class="mut">PDF ko pehle project ke private folder me rakho, phir yahan uska exact naam likho.</div><div id="nm" class="tag warn"></div></div><h2>Saare units</h2>'+tb(["Subject","Unit","Price","PDF","Status",""],D.n.map(function(n){return [esc(n.subject),esc(n.unit),rs(n.price),esc(n.file||"-"),st(n.live?"Live":"Draft"),'<button class="b o" data-t="'+n._id+'">'+(n.live?"Draft karo":"Live karo")+"</button>"]}));
+  }else if(cur=="orders"){h='<h1>Orders</h1>'+tb(["Order","Student","Item","Amount","Status"],ordRows(100))}
+  else{h='<h1>Students</h1>'+tb(["Email","Orders","Kul kharcha"],D.s.map(function(s){return [esc(s.email),s.orders,rs(s.spent)]}))}
+  $("m").innerHTML=h;
+  document.querySelectorAll("aside button").forEach(function(b){b.setAttribute("aria-current",b.getAttribute("data-v")==cur)})}
+document.addEventListener("click",function(e){var t=e.target,v=t.getAttribute("data-v"),i=t.getAttribute("data-t");
+  if(v){cur=v;view()}
+  if(i){api("/api/notes/"+i+"/toggle",{method:"PATCH"}).then(load)}
+  if(t.id=="lgo"){api("/api/auth/login",{method:"POST",body:JSON.stringify({email:$("le").value,password:$("lp").value})}).then(function(d){if(d.role!="admin")throw new Error("Ye account admin nahi hai.");T=d.token;localStorage.setItem("token",T);load()}).catch(function(x){$("lm").textContent=x.message})}
+  if(t.id=="add"){api("/api/notes",{method:"POST",body:JSON.stringify({subject:$("ns").value.trim(),unit:$("nu").value.trim(),price:$("np").value,file:$("nf").value.trim()})}).then(load).catch(function(x){$("nm").textContent=x.message})}});
+load();
+</script>
+</body>
+</html>
