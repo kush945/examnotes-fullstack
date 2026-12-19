@@ -1,141 +1,451 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<title>ExamNotes – Haath se likhe notes, unit-wise</title>
-<meta name="claude:search" content="Demo storefront for a student selling handmade exam notes. Visitors browse subjects, buy single units or a full bundle, log in and pay from a cart. Styled like ruled notebook paper with highlighter accents. Similar to a notes marketplace or study-material shop.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#fbfcfe;--ink:#14213d;--mut:#55627d;--line:#d4e3f6;--pen:#1f3fbf;--hl:#ffe45c;--card:#fff;--bd:#c9d6ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--ink:#e8eefc;--mut:#9aa8c7;--line:#1c2a47;--pen:#8fa8ff;--hl:#6b5b00;--card:#16203a;--bd:#2a3a5e;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1626;--ink:#e8eefc;--mut:#9aa8c7;--line:#1c2a47;--pen:#8fa8ff;--hl:#6b5b00;--card:#16203a;--bd:#2a3a5e;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
-body{margin:0;background:var(--bg) repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);color:var(--ink);font:17px/32px "Source Sans 3",system-ui,sans-serif}
-h1,h2,h3{font-family:Caveat,"Segoe Print",cursive;line-height:1.1;margin:0}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px 0 56px;position:relative}
-.wrap::before{content:"";position:absolute;left:36px;top:0;bottom:0;width:2px;background:#e25b5b66}
-nav{display:flex;align-items:center;gap:18px;padding:12px 0;flex-wrap:wrap}
-.logo{font:700 30px Caveat,cursive;color:var(--pen);margin-right:auto}
-nav a{color:var(--ink);text-decoration:none}nav a:hover{text-decoration:underline}
-button{font:600 15px "Source Sans 3",sans-serif;cursor:pointer;border-radius:8px;border:2px solid var(--pen);padding:3px 14px;background:transparent;color:var(--pen);line-height:26px}
-button.solid{background:var(--pen);color:var(--bg)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
-.hero{padding:40px 0 24px}
-.hero h1{font-size:clamp(44px,8vw,78px)}
-.hero mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;padding:0 4px}
-.hero p{max-width:520px;color:var(--mut)}
-.row{display:flex;gap:12px;flex-wrap:wrap}
-section{padding:20px 0}
-h2{font-size:42px;color:var(--pen)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;margin-top:12px}
-.card{background:var(--card);border:1.5px solid var(--bd);border-radius:4px 14px 4px 14px;padding:14px 18px 16px;line-height:1.5}
-.card h3{font-size:30px;margin-bottom:2px}.mut{color:var(--mut);font-size:15px}
-.unit{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--bd);padding:7px 0}
-.price{font-weight:600}
-.bundle{margin-top:10px;display:flex;justify-content:space-between;align-items:center;background:var(--hl);color:#14213d;border-radius:8px;padding:6px 10px}
-:root[data-theme="dark"] .bundle{color:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bundle{color:#fff}}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:s;padding:0;list-style:none}
-.steps li{counter-increment:s;line-height:1.5}.steps li::before{content:counter(s);font:700 40px Caveat,cursive;color:var(--pen);display:block}
-footer{padding:24px 0 40px;color:var(--mut);font-size:15px}
-.ov{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
-.ov.on{display:flex}.box{background:var(--card);border:2px solid var(--pen);border-radius:14px;padding:20px;width:100%;max-width:380px;line-height:1.5;max-height:90vh;overflow:auto}
-input{width:100%;font:inherit;padding:6px 10px;margin:4px 0 12px;border:1.5px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink)}
-.drawer{justify-content:flex-end;align-items:stretch;padding:0}.drawer .box{max-width:360px;max-height:none;border-radius:0}
-.ci{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--bd);padding:4px 0}
-.msg{color:var(--pen);font-weight:600}
-</style>
+  <meta charset="utf-8">
+  <title>ExamNotes – Haath se likhe notes, unit-wise</title>
+  <meta name="claude:search"
+    content="Demo storefront for a student selling handmade exam notes. Visitors browse subjects, buy single units or a full bundle, log in and pay from a cart. Styled like ruled notebook paper with highlighter accents. Similar to a notes marketplace or study-material shop.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbfcfe;
+      --ink: #14213d;
+      --mut: #55627d;
+      --line: #d4e3f6;
+      --pen: #1f3fbf;
+      --hl: #ffe45c;
+      --card: #fff;
+      --bd: #c9d6ea;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      color-scheme: light
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0f1626;
+        --ink: #e8eefc;
+        --mut: #9aa8c7;
+        --line: #1c2a47;
+        --pen: #8fa8ff;
+        --hl: #6b5b00;
+        --card: #16203a;
+        --bd: #2a3a5e;
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0f1626;
+      --ink: #e8eefc;
+      --mut: #9aa8c7;
+      --line: #1c2a47;
+      --pen: #8fa8ff;
+      --hl: #6b5b00;
+      --card: #16203a;
+      --bd: #2a3a5e;
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg) repeating-linear-gradient(transparent 0 31px, var(--line) 31px 32px);
+      color: var(--ink);
+      font: 17px/32px "Source Sans 3", system-ui, sans-serif
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: Caveat, "Segoe Print", cursive;
+      line-height: 1.1;
+      margin: 0
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px 0 56px;
+      position: relative
+    }
+
+    .wrap::before {
+      content: "";
+      position: absolute;
+      left: 36px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #e25b5b66
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 12px 0;
+      flex-wrap: wrap
+    }
+
+    .logo {
+      font: 700 30px Caveat, cursive;
+      color: var(--pen);
+      margin-right: auto
+    }
+
+    nav a {
+      color: var(--ink);
+      text-decoration: none
+    }
+
+    nav a:hover {
+      text-decoration: underline
+    }
+
+    button {
+      font: 600 15px "Source Sans 3", sans-serif;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 2px solid var(--pen);
+      padding: 3px 14px;
+      background: transparent;
+      color: var(--pen);
+      line-height: 26px
+    }
+
+    button.solid {
+      background: var(--pen);
+      color: var(--bg)
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--hl);
+      outline-offset: 2px
+    }
+
+    .hero {
+      padding: 40px 0 24px
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 8vw, 78px)
+    }
+
+    .hero mark {
+      background: linear-gradient(transparent 55%, var(--hl) 55%);
+      color: inherit;
+      padding: 0 4px
+    }
+
+    .hero p {
+      max-width: 520px;
+      color: var(--mut)
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    section {
+      padding: 20px 0
+    }
+
+    h2 {
+      font-size: 42px;
+      color: var(--pen)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 20px;
+      margin-top: 12px
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--bd);
+      border-radius: 4px 14px 4px 14px;
+      padding: 14px 18px 16px;
+      line-height: 1.5
+    }
+
+    .card h3 {
+      font-size: 30px;
+      margin-bottom: 2px
+    }
+
+    .mut {
+      color: var(--mut);
+      font-size: 15px
+    }
+
+    .unit {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px dashed var(--bd);
+      padding: 7px 0
+    }
+
+    .price {
+      font-weight: 600
+    }
+
+    .bundle {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--hl);
+      color: #14213d;
+      border-radius: 8px;
+      padding: 6px 10px
+    }
+
+    :root[data-theme="dark"] .bundle {
+      color: #fff
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) .bundle {
+        color: #fff
+      }
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      counter-reset: s;
+      padding: 0;
+      list-style: none
+    }
+
+    .steps li {
+      counter-increment: s;
+      line-height: 1.5
+    }
+
+    .steps li::before {
+      content: counter(s);
+      font: 700 40px Caveat, cursive;
+      color: var(--pen);
+      display: block
+    }
+
+    footer {
+      padding: 24px 0 40px;
+      color: var(--mut);
+      font-size: 15px
+    }
+
+    .ov {
+      position: fixed;
+      inset: 0;
+      background: #0008;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      padding: 16px
+    }
+
+    .ov.on {
+      display: flex
+    }
+
+    .box {
+      background: var(--card);
+      border: 2px solid var(--pen);
+      border-radius: 14px;
+      padding: 20px;
+      width: 100%;
+      max-width: 380px;
+      line-height: 1.5;
+      max-height: 90vh;
+      overflow: auto
+    }
+
+    input {
+      width: 100%;
+      font: inherit;
+      padding: 6px 10px;
+      margin: 4px 0 12px;
+      border: 1.5px solid var(--bd);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink)
+    }
+
+    .drawer {
+      justify-content: flex-end;
+      align-items: stretch;
+      padding: 0
+    }
+
+    .drawer .box {
+      max-width: 360px;
+      max-height: none;
+      border-radius: 0
+    }
+
+    .ci {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px dashed var(--bd);
+      padding: 4px 0
+    }
+
+    .msg {
+      color: var(--pen);
+      font-weight: 600
+    }
+  </style>
 </head>
+
 <body>
-<div class="wrap">
-<nav>
-  <span class="logo">ExamNotes</span>
-  <a href="#notes">Notes</a><a href="#how">Kaise kaam karta hai</a>
-  <button id="loginBtn">Login karo</button>
-  <button class="solid" id="cartBtn">Cart (<span id="cc">0</span>)</button>
-</nav>
+  <div class="wrap">
+    <nav>
+      <span class="logo">ExamNotes</span>
+      <a href="#notes">Notes</a><a href="#how">Kaise kaam karta hai</a>
+      <button id="loginBtn">Login karo</button>
+      <button class="solid" id="cartBtn">Cart (<span id="cc">0</span>)</button>
+    </nav>
 
-<header class="hero">
-  <h1>Haath se likhe notes, <mark>ek-ek unit karke.</mark></h1>
-  <p>Exam se pehle sirf wahi units kharido jo chahiye, ya poore subject ka bundle le lo. Saaf-suthre handmade notes, payment ke baad seedha download.</p>
-  <div class="row"><button class="solid" onclick="location.hash='notes'">Notes dekho</button><button id="loginBtn2">Student account banao</button></div>
-</header>
+    <header class="hero">
+      <h1>Haath se likhe notes, <mark>ek-ek unit karke.</mark></h1>
+      <p>Exam se pehle sirf wahi units kharido jo chahiye, ya poore subject ka bundle le lo. Saaf-suthre handmade notes,
+        payment ke baad seedha download.</p>
+      <div class="row"><button class="solid" onclick="location.hash='notes'">Notes dekho</button><button
+          id="loginBtn2">Student account banao</button></div>
+    </header>
 
-<section id="notes">
-  <h2>Available notes</h2>
-  <p class="mut">Notes admin panel se add hote hain.</p>
-  <div class="grid" id="grid"></div>
-</section>
+    <section id="notes">
+      <h2>Available notes</h2>
+      <p class="mut">Notes admin panel se add hote hain.</p>
+      <div class="grid" id="grid"></div>
+    </section>
 
-<section id="how">
-  <h2>Kaise kaam karta hai</h2>
-  <ol class="steps">
-    <li>Email aur password se sign up karo.</li>
-    <li>Jo units chahiye unhe cart me daalo.</li>
-    <li>Razorpay se UPI, card ya netbanking se pay karo.</li>
-    <li>My library se apne PDFs download karo.</li>
-  </ol>
-</section>
+    <section id="how">
+      <h2>Kaise kaam karta hai</h2>
+      <ol class="steps">
+        <li>Email aur password se sign up karo.</li>
+        <li>Jo units chahiye unhe cart me daalo.</li>
+        <li>Razorpay se UPI, card ya netbanking se pay karo.</li>
+        <li>My library se apne PDFs download karo.</li>
+      </ol>
+    </section>
 
-<footer>ExamNotes demo layout. Payment Razorpay se hota hai.</footer>
-</div>
-
-<div class="ov" id="loginOv" role="dialog" aria-modal="true" aria-label="Log in">
-  <div class="box">
-    <h3 id="lt" style="font-size:34px">Login karo</h3>
-    <label>Email<input id="em" type="email" autocomplete="email"></label>
-    <label>Password<input id="pw" type="password" autocomplete="current-password"></label>
-    <div class="row"><button class="solid" id="go">Login karo</button><button id="sw">Naye ho? Sign up karo</button><button id="x1">Band karo</button></div>
-    <div class="msg" id="lm"></div>
+    <footer>
+      <p>© ExamNotes. Payment Razorpay se hota hai.</p>
+      <p>
+        <a href="/privacy.html">Privacy Policy</a> |
+        <a href="/terms.html">Terms and Conditions</a> |
+        <a href="/refund.html">Refund Policy</a> |
+        <a href="/contact.html">Contact Us</a>
+      </p>
+    </footer>
   </div>
-</div>
 
-<div class="ov drawer" id="cartOv" role="dialog" aria-modal="true" aria-label="Cart">
-  <div class="box">
-    <h3 style="font-size:34px">Aapka cart</h3>
-    <div id="items"></div>
-    <p><b>Kul: <span id="tot">₹0</span></b></p>
-    <div class="row"><button class="solid" id="pay">Razorpay se pay karo</button><button id="x2">Band karo</button></div>
-    <div class="msg" id="pm"></div>
+  <div class="ov" id="loginOv" role="dialog" aria-modal="true" aria-label="Log in">
+    <div class="box">
+      <h3 id="lt" style="font-size:34px">Login karo</h3>
+      <label>Email<input id="em" type="email" autocomplete="email"></label>
+      <label>Password<input id="pw" type="password" autocomplete="current-password"></label>
+      <div class="row"><button class="solid" id="go">Login karo</button><button id="sw">Naye ho? Sign up
+          karo</button><button id="x1">Band karo</button></div>
+      <div class="msg" id="lm"></div>
+    </div>
   </div>
-</div>
 
-<div class="ov" id="libOv" role="dialog" aria-modal="true" aria-label="My library"><div class="box"><h3 style="font-size:34px">My library</h3><div id="lib"></div><div class="row" style="margin-top:10px"><button id="lo">Logout</button><button id="x3">Band karo</button></div></div></div>
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-<script>
-var T=localStorage.getItem("token"),$=function(i){return document.getElementById(i)};
-function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function rs(n){return "₹"+n}
-function api(p,o){o=o||{};o.headers={"Content-Type":"application/json"};if(T)o.headers.Authorization="Bearer "+T;return fetch(p,o).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.message||"Kuch gadbad ho gayi");return d})})}
-var NOTES=[],cart=[],signup=false;
-function render(){var g={};NOTES.forEach(function(n){(g[n.subject]=g[n.subject]||[]).push(n)});var h="";
-  Object.keys(g).forEach(function(s){h+='<article class="card"><h3>'+esc(s)+'</h3><div class="mut">'+g[s].length+' units, haath se likha PDF</div>'+g[s].map(function(n){return '<div class="unit"><span>'+esc(n.unit)+'</span><span><span class="price">'+rs(n.price)+'</span> <button data-a="'+n._id+'">Add</button></span></div>'}).join("")+'</article>'});
-  $("grid").innerHTML=h||'<p class="mut">Abhi koi notes live nahi hain. Admin panel se add karo.</p>'}
-function draw(){$("cc").textContent=cart.length;
-  $("items").innerHTML=cart.length?cart.map(function(c,i){return '<div class="ci"><span>'+esc(c.subject+", "+c.unit)+'</span><span>'+rs(c.price)+' <button data-r="'+i+'">Hatao</button></span></div>'}).join(""):'<p class="mut">Abhi kuch nahi hai. Notes list se koi unit add karo.</p>';
-  $("tot").textContent=rs(cart.reduce(function(a,c){return a+c.price},0))}
-function load(){api("/api/notes").then(function(d){NOTES=d;render()}).catch(function(){$("grid").innerHTML='<p class="mut">Server se notes nahi aaye. Check karo ki npm start chal raha hai.</p>'})}
-function lg(open,s){signup=s;$("lt").textContent=s?"Sign up karo":"Login karo";$("go").textContent=s?"Account banao":"Login karo";$("sw").textContent=s?"Account hai? Login karo":"Naye ho? Sign up karo";$("lm").textContent="";$("loginOv").classList.toggle("on",open)}
-function logout(){localStorage.removeItem("token");location.reload()}
-function openLib(){api("/api/library").then(function(l){$("lib").innerHTML=l.length?l.map(function(n){return '<div class="ci"><span>'+esc(n.subject+", "+n.unit)+'</span><button data-d="'+n._id+'">Download</button></div>'}).join(""):'<p class="mut">Abhi koi note nahi kharida.</p>';$("libOv").classList.add("on")}).catch(logout)}
-function entry(){if(T)openLib();else lg(true,false)}
-document.addEventListener("click",function(e){var t=e.target,a=t.getAttribute&&t.getAttribute("data-a");
-  if(a&&!cart.some(function(c){return c._id==a})){cart.push(NOTES.filter(function(n){return n._id==a})[0]);draw();$("cartOv").classList.add("on")}
-  if(t.hasAttribute&&t.hasAttribute("data-r")){cart.splice(+t.getAttribute("data-r"),1);draw()}
-  if(t.hasAttribute&&t.hasAttribute("data-d")){fetch("/api/download/"+t.getAttribute("data-d"),{headers:{Authorization:"Bearer "+T}}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){var l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="notes.pdf";l.click()}).catch(function(){alert("Download nahi hua. Admin ne PDF private folder me rakhi hai ya nahi, check karo.")})}});
-$("loginBtn").onclick=entry;$("loginBtn2").onclick=entry;
-$("sw").onclick=function(){lg(true,!signup)};$("x1").onclick=function(){lg(false,false)};
-$("go").onclick=function(){var m=$("em").value.trim(),p=$("pw").value;if(!m||!p){$("lm").textContent="Email aur password daalo.";return}
-  api("/api/auth/"+(signup?"signup":"login"),{method:"POST",body:JSON.stringify({email:m,password:p})}).then(function(d){T=d.token;localStorage.setItem("token",T);lg(false,false);$("loginBtn").textContent="My library"}).catch(function(e){$("lm").textContent=e.message})};
-$("cartBtn").onclick=function(){draw();$("pm").textContent="";$("cartOv").classList.add("on")};$("x2").onclick=function(){$("cartOv").classList.remove("on")};
-$("x3").onclick=function(){$("libOv").classList.remove("on")};$("lo").onclick=logout;
-$("pay").onclick=function(){if(!cart.length){$("pm").textContent="Pehle kam se kam ek unit add karo.";return}if(!T){$("pm").textContent="Pay karne se pehle login karo.";return}
-  api("/api/pay/order",{method:"POST",body:JSON.stringify({ids:cart.map(function(c){return c._id})})}).then(function(o){
-    new Razorpay({key:o.key,order_id:o.orderId,amount:o.amount,currency:"INR",name:"ExamNotes",handler:function(r){
-      api("/api/pay/verify",{method:"POST",body:JSON.stringify(r)}).then(function(){cart=[];draw();$("pm").textContent="Payment ho gaya! My library me notes download karo."}).catch(function(e){$("pm").textContent=e.message})}}).open()}).catch(function(e){$("pm").textContent=e.message})};
-document.addEventListener("keydown",function(e){if(e.key=="Escape"){lg(false,false);$("cartOv").classList.remove("on");$("libOv").classList.remove("on")}});
-if(T)$("loginBtn").textContent="My library";
-draw();load();
-</script>
+  <div class="ov drawer" id="cartOv" role="dialog" aria-modal="true" aria-label="Cart">
+    <div class="box">
+      <h3 style="font-size:34px">Aapka cart</h3>
+      <div id="items"></div>
+      <p><b>Kul: <span id="tot">₹0</span></b></p>
+      <div class="row"><button class="solid" id="pay">Razorpay se pay karo</button><button id="x2">Band karo</button>
+      </div>
+      <div class="msg" id="pm"></div>
+    </div>
+  </div>
+
+  <div class="ov" id="libOv" role="dialog" aria-modal="true" aria-label="My library">
+    <div class="box">
+      <h3 style="font-size:34px">My library</h3>
+      <div id="lib"></div>
+      <div class="row" style="margin-top:10px"><button id="lo">Logout</button><button id="x3">Band karo</button></div>
+    </div>
+  </div>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    var T = localStorage.getItem("token"), $ = function (i) { return document.getElementById(i) };
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) }
+    function rs(n) { return "₹" + n }
+    function api(p, o) { o = o || {}; o.headers = { "Content-Type": "application/json" }; if (T) o.headers.Authorization = "Bearer " + T; return fetch(p, o).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.message || "Kuch gadbad ho gayi"); return d }) }) }
+    var NOTES = [], cart = [], signup = false;
+    function render() {
+      var g = {}; NOTES.forEach(function (n) { (g[n.subject] = g[n.subject] || []).push(n) }); var h = "";
+      Object.keys(g).forEach(function (s) { h += '<article class="card"><h3>' + esc(s) + '</h3><div class="mut">' + g[s].length + ' units, haath se likha PDF</div>' + g[s].map(function (n) { return '<div class="unit"><span>' + esc(n.unit) + '</span><span><span class="price">' + rs(n.price) + '</span> <button data-a="' + n._id + '">Add</button></span></div>' }).join("") + '</article>' });
+      $("grid").innerHTML = h || '<p class="mut">Abhi koi notes live nahi hain. Admin panel se add karo.</p>'
+    }
+    function draw() {
+      $("cc").textContent = cart.length;
+      $("items").innerHTML = cart.length ? cart.map(function (c, i) { return '<div class="ci"><span>' + esc(c.subject + ", " + c.unit) + '</span><span>' + rs(c.price) + ' <button data-r="' + i + '">Hatao</button></span></div>' }).join("") : '<p class="mut">Abhi kuch nahi hai. Notes list se koi unit add karo.</p>';
+      $("tot").textContent = rs(cart.reduce(function (a, c) { return a + c.price }, 0))
+    }
+    function load() { api("/api/notes").then(function (d) { NOTES = d; render() }).catch(function () { $("grid").innerHTML = '<p class="mut">Server se notes nahi aaye. Check karo ki npm start chal raha hai.</p>' }) }
+    function lg(open, s) { signup = s; $("lt").textContent = s ? "Sign up karo" : "Login karo"; $("go").textContent = s ? "Account banao" : "Login karo"; $("sw").textContent = s ? "Account hai? Login karo" : "Naye ho? Sign up karo"; $("lm").textContent = ""; $("loginOv").classList.toggle("on", open) }
+    function logout() { localStorage.removeItem("token"); location.reload() }
+    function openLib() { api("/api/library").then(function (l) { $("lib").innerHTML = l.length ? l.map(function (n) { return '<div class="ci"><span>' + esc(n.subject + ", " + n.unit) + '</span><button data-d="' + n._id + '">Download</button></div>' }).join("") : '<p class="mut">Abhi koi note nahi kharida.</p>'; $("libOv").classList.add("on") }).catch(logout) }
+    function entry() { if (T) openLib(); else lg(true, false) }
+    document.addEventListener("click", function (e) {
+      var t = e.target, a = t.getAttribute && t.getAttribute("data-a");
+      if (a && !cart.some(function (c) { return c._id == a })) { cart.push(NOTES.filter(function (n) { return n._id == a })[0]); draw(); $("cartOv").classList.add("on") }
+      if (t.hasAttribute && t.hasAttribute("data-r")) { cart.splice(+t.getAttribute("data-r"), 1); draw() }
+      if (t.hasAttribute && t.hasAttribute("data-d")) { fetch("/api/download/" + t.getAttribute("data-d"), { headers: { Authorization: "Bearer " + T } }).then(function (r) { if (!r.ok) throw 0; return r.blob() }).then(function (b) { var l = document.createElement("a"); l.href = URL.createObjectURL(b); l.download = "notes.pdf"; l.click() }).catch(function () { alert("Download nahi hua. Admin ne PDF private folder me rakhi hai ya nahi, check karo.") }) }
+    });
+    $("loginBtn").onclick = entry; $("loginBtn2").onclick = entry;
+    $("sw").onclick = function () { lg(true, !signup) }; $("x1").onclick = function () { lg(false, false) };
+    $("go").onclick = function () {
+      var m = $("em").value.trim(), p = $("pw").value; if (!m || !p) { $("lm").textContent = "Email aur password daalo."; return }
+      api("/api/auth/" + (signup ? "signup" : "login"), { method: "POST", body: JSON.stringify({ email: m, password: p }) }).then(function (d) { T = d.token; localStorage.setItem("token", T); lg(false, false); $("loginBtn").textContent = "My library" }).catch(function (e) { $("lm").textContent = e.message })
+    };
+    $("cartBtn").onclick = function () { draw(); $("pm").textContent = ""; $("cartOv").classList.add("on") }; $("x2").onclick = function () { $("cartOv").classList.remove("on") };
+    $("x3").onclick = function () { $("libOv").classList.remove("on") }; $("lo").onclick = logout;
+    $("pay").onclick = function () {
+      if (!cart.length) { $("pm").textContent = "Pehle kam se kam ek unit add karo."; return } if (!T) { $("pm").textContent = "Pay karne se pehle login karo."; return }
+      api("/api/pay/order", { method: "POST", body: JSON.stringify({ ids: cart.map(function (c) { return c._id }) }) }).then(function (o) {
+        new Razorpay({
+          key: o.key, order_id: o.orderId, amount: o.amount, currency: "INR", name: "ExamNotes", handler: function (r) {
+            api("/api/pay/verify", { method: "POST", body: JSON.stringify(r) }).then(function () { cart = []; draw(); $("pm").textContent = "Payment ho gaya! My library me notes download karo." }).catch(function (e) { $("pm").textContent = e.message })
+          }
+        }).open()
+      }).catch(function (e) { $("pm").textContent = e.message })
+    };
+    document.addEventListener("keydown", function (e) { if (e.key == "Escape") { lg(false, false); $("cartOv").classList.remove("on"); $("libOv").classList.remove("on") } });
+    if (T) $("loginBtn").textContent = "My library";
+    draw(); load();
+  </script>
 </body>
+
 </html>
