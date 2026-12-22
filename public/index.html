@@ -343,7 +343,8 @@
     <section id="notes">
       <h2>Available notes</h2>
       <p class="mut">Notes admin panel se add hote hain.</p>
-      <div class="grid" id="grid"></div>
+      <h3>This is a demo for ₹1. Every unit after this is just ₹29.
+        <div class="grid" id="grid"></div>
     </section>
 
     <section id="how">
@@ -422,7 +423,16 @@
       var t = e.target, a = t.getAttribute && t.getAttribute("data-a");
       if (a && !cart.some(function (c) { return c._id == a })) { cart.push(NOTES.filter(function (n) { return n._id == a })[0]); draw(); $("cartOv").classList.add("on") }
       if (t.hasAttribute && t.hasAttribute("data-r")) { cart.splice(+t.getAttribute("data-r"), 1); draw() }
-      if (t.hasAttribute && t.hasAttribute("data-d")) { fetch("/api/download/" + t.getAttribute("data-d"), { headers: { Authorization: "Bearer " + T } }).then(function (r) { if (!r.ok) throw 0; return r.blob() }).then(function (b) { var l = document.createElement("a"); l.href = URL.createObjectURL(b); l.download = "notes.pdf"; l.click() }).catch(function () { alert("Download nahi hua. Admin ne PDF private folder me rakhi hai ya nahi, check karo.") }) }
+      if (t.hasAttribute && t.hasAttribute("data-d")) {
+        fetch("/api/download/" + t.getAttribute("data-d"), { headers: { Authorization: "Bearer " + T } })
+          .then(function (r) { if (!r.ok) throw 0; return r.blob() })
+          .then(function (b) {
+            $("libOv").classList.remove("on");
+            $("vw").src = URL.createObjectURL(b) + "#toolbar=0&navpanes=0";
+            $("viewer").classList.add("on");
+          })
+          .catch(function () { alert("PDF nahi khuli. Admin ne PDF private folder me rakhi hai ya nahi, check karo.") })
+      }
     });
     $("loginBtn").onclick = entry; $("loginBtn2").onclick = entry;
     $("sw").onclick = function () { lg(true, !signup) }; $("x1").onclick = function () { lg(false, false) };
@@ -445,6 +455,17 @@
     document.addEventListener("keydown", function (e) { if (e.key == "Escape") { lg(false, false); $("cartOv").classList.remove("on"); $("libOv").classList.remove("on") } });
     if (T) $("loginBtn").textContent = "My library";
     draw(); load();
+  </script>
+  <div class="ov" id="viewer" style="background:#000">
+    <button id="vx" class="solid" style="position:absolute;top:10px;right:10px;z-index:30">Band karo</button>
+    <iframe id="vw" style="width:100%;height:100%;border:0"></iframe>
+  </div>
+  <script>
+    document.getElementById("vx").onclick = function () {
+      document.getElementById("viewer").classList.remove("on");
+      document.getElementById("vw").src = "about:blank";
+    };
+    document.addEventListener("contextmenu", function (e) { e.preventDefault() });
   </script>
 </body>
 

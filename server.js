@@ -39,7 +39,11 @@ app.get("/api/library", auth, w(async (q, s) => s.json((await User.findById(q.us
 app.get("/api/download/:id", auth, w(async (q, s) => {
   const u = await User.findById(q.user.id), n = await Note.findById(q.params.id);
   if (!n || !n.file || (q.user.role !== "admin" && !u.library.some((i) => i.equals(n._id)))) return s.status(403).json({ message: "Ye note aapne nahi kharida." });
-  s.download(path.join(__dirname, "private", path.basename(n.file)));
+  const f = path.join(__dirname, "private", path.basename(n.file));
+  s.setHeader("Content-Type", "application/pdf");
+  s.setHeader("Content-Disposition", "inline");
+  s.setHeader("Cache-Control", "no-store");
+  s.sendFile(f);
 }));
 
 // ---- Razorpay: order banao, phir verify karo ----
