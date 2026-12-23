@@ -494,6 +494,119 @@
     };
     document.addEventListener("contextmenu", function (e) { e.preventDefault() });
   </script>
+  <style>
+    .dl {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 0;
+      color: var(--pen);
+      font-weight: 600
+    }
+
+    .dl i {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 4px solid var(--bd);
+      border-top-color: var(--pen);
+      animation: dlspin .8s linear infinite
+    }
+
+    .dl.done i {
+      animation: none;
+      border-color: var(--pen)
+    }
+
+    @keyframes dlspin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      function wait(ms) { return new Promise(function (ok) { setTimeout(ok, ms) }) }
+
+      async function showPdf(data) {
+        $("libOv").classList.remove("on");
+        $("viewer").classList.add("on");
+        var box = $("vw");
+        box.innerHTML = "";
+        var pdf = await pdfjsLib.getDocument({ data: data }).promise;
+        for (var i = 1; i <= pdf.numPages; i++) {
+          var page = await pdf.getPage(i);
+          var w = box.clientWidth || window.innerWidth;
+          var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+          var base = page.getViewport({ scale: 1 });
+          var vp = page.getViewport({ scale: (w * dpr) / base.width });
+          var c = document.createElement("canvas");
+          c.width = Math.round(vp.width);
+          c.height = Math.round(vp.height);
+          c.style.cssText = "display:block;width:100%;height:auto;margin:0 auto 8px auto";
+          box.appendChild(c);
+          await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+        }
+      }
+
+      async function downloadPdf(btn) {
+        var status = document.createElement("div");
+        status.className = "dl";
+        status.setAttribute("role", "status");
+        status.innerHTML = "<i></i><span>0%</span>";
+        btn.parentNode.after(status);
+        btn.disabled = true;
+        var text = status.querySelector("span");
+        var real = 0, shown = 0, known = false;
+
+        // 1, 2, 3... ginta hai, par asli download se aage nahi jaata
+        var timer = setInterval(function () {
+          if (known && shown < real) text.textContent = ++shown + "%";
+        }, 20);
+
+        try {
+          var r = await fetch("/api/download/" + btn.getAttribute("data-d"), { headers: { Authorization: "Bearer " + T } });
+          if (!r.ok) throw new Error("download failed");
+
+          var total = +r.headers.get("Content-Length") || 0;
+          known = total > 0;
+          var reader = r.body.getReader(), parts = [], got = 0;
+          while (true) {
+            var step = await reader.read();
+            if (step.done) break;
+            parts.push(step.value);
+            got += step.value.length;
+            if (known) real = Math.min(99, Math.floor(got * 100 / total));
+            else text.textContent = (got / 1048576).toFixed(1) + " MB downloaded";
+          }
+
+          var data = new Uint8Array(await new Blob(parts).arrayBuffer());
+          real = 100;
+          while (known && shown < 100) await wait(20);
+          status.classList.add("done");
+          text.textContent = "Complete";
+          await wait(700);
+          await showPdf(data);
+        } catch (err) {
+          console.error(err);
+          alert("PDF nahi khuli. Internet check karke dobara Download dabao.");
+        } finally {
+          clearInterval(timer);
+          status.remove();
+          btn.disabled = false;
+        }
+      }
+
+      // Purane download code ki jagah yeh chalega
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest && e.target.closest("[data-d]");
+        if (!btn) return;
+        e.stopPropagation();
+        if (!btn.disabled) downloadPdf(btn);
+      }, true);
+    })();
+  </script>
 </body>
 
 </html>
