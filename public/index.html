@@ -343,8 +343,8 @@
     <section id="notes">
       <h2>Available notes</h2>
       <p class="mut">Notes admin panel se add hote hain.</p>
-      <h3>This is a demo for ₹1. Every unit after this is just ₹29.
-        <div class="grid" id="grid"></div>
+      <h3>This is a demo for ₹1. Every unit after this is just ₹29. </h3>
+      <div class="grid" id="grid"></div>
     </section>
 
     <section id="how">
@@ -437,16 +437,24 @@
             return pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise.then(async function (pdf) {
               for (var i = 1; i <= pdf.numPages; i++) {
                 var page = await pdf.getPage(i);
+
                 var w = box.clientWidth || window.innerWidth;
+                var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
                 var base = page.getViewport({ scale: 1 });
-                var vp = page.getViewport({ scale: w / base.width });
+                var vp = page.getViewport({ scale: (w * dpr) / base.width });
+
                 var c = document.createElement("canvas");
-                c.width = vp.width;
-                c.height = vp.height;
-                c.style.display = "block";
-                c.style.margin = "0 auto 8px auto";
+                c.width = Math.round(vp.width);
+                c.height = Math.round(vp.height);
+                c.style.cssText = "display:block;width:100%;height:auto;margin:0 auto 8px auto";
+
                 box.appendChild(c);
-                await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+
+                await page.render({
+                  canvasContext: c.getContext("2d"),
+                  viewport: vp
+                }).promise;
+
               }
             });
           })
