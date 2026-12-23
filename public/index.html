@@ -397,7 +397,10 @@
       <div class="row" style="margin-top:10px"><button id="lo">Logout</button><button id="x3">Band karo</button></div>
     </div>
   </div>
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  </script>
   <script>
     var T = localStorage.getItem("token"), $ = function (i) { return document.getElementById(i) };
     function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) }
@@ -425,11 +428,27 @@
       if (t.hasAttribute && t.hasAttribute("data-r")) { cart.splice(+t.getAttribute("data-r"), 1); draw() }
       if (t.hasAttribute && t.hasAttribute("data-d")) {
         fetch("/api/download/" + t.getAttribute("data-d"), { headers: { Authorization: "Bearer " + T } })
-          .then(function (r) { if (!r.ok) throw 0; return r.blob() })
-          .then(function (b) {
+          .then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer() })
+          .then(function (buf) {
             $("libOv").classList.remove("on");
-            $("vw").src = URL.createObjectURL(b) + "#toolbar=0&navpanes=0";
             $("viewer").classList.add("on");
+            var box = $("vw");
+            box.innerHTML = "";
+            return pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise.then(async function (pdf) {
+              for (var i = 1; i <= pdf.numPages; i++) {
+                var page = await pdf.getPage(i);
+                var w = box.clientWidth || window.innerWidth;
+                var base = page.getViewport({ scale: 1 });
+                var vp = page.getViewport({ scale: w / base.width });
+                var c = document.createElement("canvas");
+                c.width = vp.width;
+                c.height = vp.height;
+                c.style.display = "block";
+                c.style.margin = "0 auto 8px auto";
+                box.appendChild(c);
+                await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+              }
+            });
           })
           .catch(function () { alert("PDF nahi khuli. Admin ne PDF private folder me rakhi hai ya nahi, check karo.") })
       }
@@ -458,12 +477,12 @@
   </script>
   <div class="ov" id="viewer" style="background:#000">
     <button id="vx" class="solid" style="position:absolute;top:10px;right:10px;z-index:30">Band karo</button>
-    <iframe id="vw" style="width:100%;height:100%;border:0"></iframe>
+    <div id="vw" style="width:100%;height:100%;overflow:auto;background:#000;padding-top:50px"></div>
   </div>
   <script>
     document.getElementById("vx").onclick = function () {
       document.getElementById("viewer").classList.remove("on");
-      document.getElementById("vw").src = "about:blank";
+      document.getElementById("vw").innerHTML = "";
     };
     document.addEventListener("contextmenu", function (e) { e.preventDefault() });
   </script>
